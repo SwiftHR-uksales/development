@@ -13,7 +13,7 @@ digest = hashlib.sha256()
 size = 0
 for path in sorted(paths):
     rel = path.relative_to(root).as_posix()
-    if rel == 'public/pdf.worker.min.mjs':
+    if rel == 'public/pdf.worker.min.mjs' or rel.startswith('public/ocr/'):
         continue  # Generated from the pinned dependency by postinstall.
     if path.suffix not in {'.ts', '.tsx', '.mjs', '.json', '.css', '.svg', '.woff2', '.txt'}:
         raise SystemExit('Unexpected build-source type')

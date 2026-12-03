@@ -2,6 +2,8 @@
 
 HR made simple. Business made better.
 
+Version 0.2.0 adds the public marketing homepage, interactive charts, same-origin invoice OCR and refined mobile layouts. See [RELEASE_PLAN.md](RELEASE_PLAN.md) for version control, deployment, hosting budget and employee-band pricing proposals.
+
 Next.js, TypeScript, Tailwind and shadcn-style UI components backed by Supabase Authentication, PostgreSQL row-level security and private file storage.
 
 The repository contains working frontend and backend workflows backed by persistent Supabase storage. See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for executed verification results and operational limits for the current release. The status file records the exact hosted artifact, executed checks and any pending operational setup.

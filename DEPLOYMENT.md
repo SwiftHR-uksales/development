@@ -2,6 +2,10 @@
 
 No local server, database or browser installation is required on your Mac to use the hosted preview.
 
+## Versioned releases
+
+Use [RELEASE_PLAN.md](RELEASE_PLAN.md) for the current Git, staging/production and commercial launch plan. The pre-change platform has a preserved local baseline commit and tag. A private remote repository and production domain/database still require configuration. The marketing homepage is `/`; portal login remains `/login`.
+
 ## Existing hosted preview
 
 Open [SwiftHR](https://retailflow-mitul428-5381.vercel.app/login). It is a protected Vercel Preview, and Vercel may require workspace sign-in first. Then use the SwiftHR Super Admin credentials in the private, ignored .super-admin-credentials file. Save those credentials in your password manager. No demonstration organisations are added automatically. Your existing organisations and accounts are preserved.

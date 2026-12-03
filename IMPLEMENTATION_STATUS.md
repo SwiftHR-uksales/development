@@ -1,5 +1,22 @@
 # SwiftHR implementation status
 
+Updated: 3 December 2026 (Europe/London). Release 0.2.0 is under verification; the previous verified release remains documented below.
+
+## Release 0.2.0 — implementation and checks in progress
+
+- Attendance comparison now uses approved published rota hours plus approved time away. Historical actual attendance records remain stored.
+- All chart families now expose hover/touch/keyboard point selection and readouts; multi-point plots offer previous/next controls. Composition legends and holiday balances expose details.
+- OCR worker, supported browser cores and a pinned, checksum-verified English model are served from SwiftHR's origin. Asset generation is repeatable via postinstall; generated binaries are excluded from Git and source archives. Invoice files are processed on-device, with only the normal authenticated source upload/extracted text sent to SwiftHR.
+- More common invoice layouts, adjacent label/value rows, written dates and net/VAT/total labels are recognised. Suggestions remain draft until source review. Failed reading gives retry/retake guidance rather than silently offering an empty manual form.
+- The supplied mobile screenshot is addressed with compact custom Browse/Scan controls, a single-row mobile brand/menu, tighter topbar, 16px mobile form controls, bounded chart scrolling and responsive page actions.
+- Marketing homepage includes an interactive fictional product tour, guide employee-band prices and approved public contact swifthr.uksales@gmail.com. Enquiry buttons open the visitor's email composer; no messages are sent automatically.
+- Local Git baseline e09b78e / v0.1.0 preserves the prior working platform. Release branch codex/interactive-scanning-release is separate. No remote repository has been configured or pushed.
+- Package version is 0.2.0. Dependency resolutions are unchanged. CI actions are pinned to official v4 commit hashes; workflows use npm ci. The release plan covers separate production data, staged production deployment, version tags, migrations and rollback.
+
+37 unit tests, TypeScript/source checks (117 TS/TSX files) and production Webpack build pass. All 10 affected browser workflow stories passed across local runs: the first run passed nine and exposed an incomplete disposable employee fixture; the corrected OCR/chart and marketing tests both passed on rerun. Image and image-only PDF OCR filled all six invoice fields with third-party OCR hosts blocked. Mobile widths 320/375/393/430 passed; screenshots visually checked. All 29 monitored table counts were preserved. Final release commit/tag and hosted Preview verification are in progress. This release requires no new database migration or role/access change. Existing SMTP, legal-page, production-domain, production-database, physical-device and commercial billing setup remain launch work; see RELEASE_PLAN.md.
+
+## Previous verified release — absence hours
+
 Updated: 3 December 2026 (Europe/London). Current state supersedes the historical release notes below.
 
 ## Current state

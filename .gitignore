@@ -17,3 +17,5 @@ public/pdf.worker.min.mjs
 public/ocr/
 tmp/
 output/
+
+supabase/.temp/

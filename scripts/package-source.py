@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 import re
 root = Path(__file__).resolve().parent.parent
-excluded = {'.git', '.vercel', 'node_modules', '.next', 'artifacts', 'test-results', 'playwright-report', '__pycache__', 'tmp', 'output', '.secrets', '.super-admin-credentials'}
+excluded = {'.git', '.vercel', 'node_modules', '.next', 'artifacts', 'test-results', 'playwright-report', '__pycache__', 'tmp', 'output', '.secrets', '.temp', '.super-admin-credentials'}
 allowed_suffixes = {'.ts', '.tsx', '.mjs', '.py', '.css', '.sql', '.json', '.md', '.yml', '.yaml', '.svg', '.woff2', '.txt'}
 archive = root / 'artifacts' / 'swifthr-source.zip'
 archive.parent.mkdir(exist_ok=True)
@@ -11,6 +11,8 @@ files = []
 for path in sorted(root.rglob('*')):
     rel = path.relative_to(root)
     if not path.is_file() or any(part in excluded for part in rel.parts):
+        continue
+    if rel.as_posix()=='public/pdf.worker.min.mjs' or rel.as_posix().startswith('public/ocr/'):
         continue
     if path.name.startswith('.env') and path.name != '.env.example':
         continue
