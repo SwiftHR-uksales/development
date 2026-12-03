@@ -4,15 +4,15 @@ Updated: 3 December 2026 (Europe/London). Custom-domain/repository connection is
 
 ## Domain and repository setup — v0.2.1 preparation
 
-Requested private repository: https://github.com/SwiftHR-uksales/platform. Local `origin` is configured, but no code has been pushed: the GitHub connector is authenticated as `bioaiintelligence` and returns 404 for the private repository; Git HTTPS has no usable credential. The user has been asked to reconnect/authorise the correct GitHub account. Vercel Git integration remains pending; no remote work was overwritten.
+Requested private repository: https://github.com/SwiftHR-uksales/platform. Reconnected GitHub identity SwiftHR-UK has admin/push access. The repository's initial README commit is retained as the ancestor of five imported source revisions, each checked against its original local Git tree hash. See GITHUB_IMPORT.md. Command-line Git has no HTTPS credential; authenticated connector writes were used. Vercel Git integration remains pending.
 
-Added swifthr.uk, www.swifthr.uk (308 redirect to apex), and app.swifthr.uk to the existing Vercel project. Vercel reports ownership verified; external DNS remains misconfigured at IONOS. DNS, nameservers, MX/SPF and production environment were not changed. Current apex has IONOS A and AAAA routes. Exact project-specific DNS recommendations and email-preservation notes are saved in DOMAIN_SETUP.md. DNS cutover and HTTPS checks remain pending.
+The three requested domains are associated with the existing Vercel project. Fresh Vercel checks accept the apex and www A records applied by the user at IONOS. app.swifthr.uk has no A/CNAME yet and remains misconfigured. The agent did not edit external DNS, nameservers, MX/SPF or production variables. Production backend and HTTPS/application validation remain outstanding; see DOMAIN_SETUP.md.
 
 Prepared an exact-host routing patch: website authentication/portal paths go to app.swifthr.uk, portal root opens the authenticated portal, and www canonicalises. Unrecognised and Preview origins retain the existing route behavior. Package version 0.2.1 is a prepared patch on codex/domain-repository-setup; v0.2.0 tag is unchanged. No new database migration, role change or production release.
 
 Verification: 40 unit tests, TypeScript/source checks (118 TS/TSX files), production Webpack build and four focused browser checks pass locally. Checks cover real HTTP host routing, recovery-query preservation, login/mobile, anonymous protection and marketing behavior. All 29 monitored table counts preserved. The current hosted v0.2.0 remains available; the prepared routing patch has not been deployed.
 
-Outstanding: correct GitHub repository access, remote upload/linking, a production Supabase environment (current Vercel backend variables target Preview only), secure production auth/email configuration, reviewed DNS cutover at IONOS, and public-domain/HTTPS validation. These are genuine external access/configuration dependencies; see DOMAIN_SETUP.md and RELEASE_PLAN.md.
+Outstanding: remote CI verification and Vercel Git linking, a production Supabase environment (current Vercel backend variables target Preview only), secure production auth/email configuration, reviewed DNS cutover at IONOS, and public-domain/HTTPS validation. These are genuine external access/configuration dependencies; see DOMAIN_SETUP.md and RELEASE_PLAN.md.
 
 ## Previously verified hosted application — v0.2.0
 

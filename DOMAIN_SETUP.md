@@ -9,13 +9,13 @@ Checked 3 December 2026 (Europe/London).
 - Portal: https://app.swifthr.uk
 - Private source repository: https://github.com/SwiftHR-uksales/platform
 
-The local Git `origin` remote is set to this exact repository. The current GitHub connector is authenticated as `bioaiintelligence`; the private repository returns 404. Git also has no usable HTTPS credential for it. No source has been uploaded, no remote history has been overwritten, and Vercel Git integration is not yet connected. Reconnect GitHub as an account with access to the private repository, authorising the platform repository specifically. Do not share passwords or personal access tokens in chat.
+The local Git `origin` remote is set to this exact repository. The reconnected GitHub identity is `SwiftHR-UK`, with admin and push access to the private `SwiftHR-uksales/platform` organisation repository. Its existing initial README commit is retained. The five preserved local revisions have been imported through the authenticated connector with matching Git tree hashes; see GITHUB_IMPORT.md for commit provenance. Command-line Git still has no HTTPS credential. Vercel Git integration is pending. No passwords, tokens, environment files, fictional login credentials or browser sessions are included in the source import.
 
 ## Vercel preparation completed
 
 Existing project: `retailflow` / `prj_9jf70NA2mhuZcSKAwk2neTLRruWv`, team `team_ksWqkB7ZhdY3hPmTY7Q9TM38`.
 
-All three requested domains have been added. Vercel reports ownership verified; external DNS is still misconfigured. Ownership verification does not mean DNS or HTTPS is live. No nameservers, DNS records, email records, production environment variables or production deployment were changed.
+All three requested domains have been added. Vercel reports ownership verified. Following the user's IONOS changes, fresh Vercel checks report valid A-record configuration for swifthr.uk and www.swifthr.uk. app.swifthr.uk still has no configured A/CNAME and reports misconfigured. Ownership verification and valid DNS do not establish that the production backend or HTTPS application flow is ready. The agent has not changed external nameservers, DNS records, email records, production environment variables or the production deployment.
 
 The project's backend variables currently target Preview only. Production needs its own configured Supabase project and authentication URLs before the portal launch. Existing Preview data remains separate. Do not point the domain at the old/unconfigured production deployment.
 
@@ -27,12 +27,13 @@ Authoritative DNS remains at IONOS, using its ui-dns nameservers. Keep those nam
 | --- | --- | --- |
 | A | @ | 216.198.79.1 |
 | A | @ | 64.29.17.1 |
-| CNAME | www | 336584e14023d74d.vercel-dns-017.com |
+| A | www | 216.198.79.1 |
+| A | www | 64.29.17.1 |
 | CNAME | app | 336584e14023d74d.vercel-dns-017.com |
 
 Recheck Vercel's current domain configuration immediately before applying these records; provider recommendations can change. These are the records returned for this project, not universal Vercel constants.
 
-Current website records observed: apex A `217.160.0.127` and apex AAAA `2001:8d8:100f:f000::200`. At the approved launch cutover, replace the old website A with the recommended A records, and remove the old IONOS website AAAA route so IPv6 visitors do not continue reaching the previous host. Resolve any conflicting web A/AAAA records before creating a CNAME for www/app.
+Current website records observed: apex and www both use A `216.198.79.1` and `64.29.17.1`; Vercel accepts both configurations. The old apex AAAA was absent in the preceding DNS check. Keep the valid www A records: no www CNAME replacement is needed. app still needs its listed CNAME at launch. Resolve any conflicting app A/AAAA records before creating its CNAME.
 
 Preserve all email records, including current MX `mx00.ionos.co.uk` and `mx01.ionos.co.uk`, and SPF `v=spf1 include:_spf-eu.ionos.com ~all`. No email DNS change is required to connect the website. Preserve any DKIM, DMARC or other provider verification records. Do not change the nameservers just to connect Vercel.
 
@@ -42,10 +43,10 @@ The 0.2.1 patch sends website login, portal, activation and recovery requests to
 
 ## Finish in this order
 
-1. Fix GitHub connection access, inspect remote branches and existing files, then upload the verified source/history without force-overwriting remote work. Connect Vercel Git integration to the intended project.
+1. Complete repository CI verification, then connect Vercel Git integration to the existing intended project. Preserve the imported history and initial README ancestor; do not force-overwrite remote work.
 2. Prepare the separate production backend and server environment. Set production `RETAILFLOW_APP_URL` to `https://app.swifthr.uk`. Configure Supabase Site URL and exact confirmation/reset redirect URLs for that portal hostname; keep staging settings on the existing Preview origin. Configure verified email delivery through the secure provider setup.
 3. Build and test a staged production deployment using production variables. Review the exact commit and configuration, then assign the production domains.
-4. Apply the prepared web DNS records at IONOS. Keep email and nameservers intact.
+4. Complete the remaining app DNS record at IONOS when the production portal is ready. The apex/www A records are already valid; keep email and nameservers intact.
 5. Verify apex/www/app DNS, Vercel domain configuration, certificate issuance and HTTPS. Test branded-domain login, role routing, password activation/recovery and private files. Report pending DNS/certificate states accurately.
 
 The marketing site and current portal Preview remain available while these setup steps are pending. Adding domains has not launched the production portal.
