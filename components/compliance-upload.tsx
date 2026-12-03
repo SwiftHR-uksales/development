@@ -1,0 +1,6 @@
+'use client';
+import {useState} from 'react';
+import {uploadDocument} from '@/lib/actions';
+import {FileDrop} from './file-drop';
+import {Field,Hidden,Submit} from './forms';
+export function ComplianceUpload({people}:{people:{id:string;full_name:string}[]}){const [kind,setKind]=useState('company');return <form action={uploadDocument} className="grid-form"><Hidden name="return_section" value="compliance"/><Hidden name="required_read" value="on"/><Field name="title" label="Document title"/><label>Who must read it?<select name="kind" value={kind} onChange={e=>setKind(e.target.value)}><option value="company">Everyone in this organisation</option><option value="document">One employee</option></select></label>{kind==='document'&&<label>Employee<select name="employee_id" required><option value="">Choose employee</option>{people.map(p=><option value={p.id} key={p.id}>{p.full_name}</option>)}</select></label>}<label>Category<select name="category" defaultValue="policy"><option value="policy">Policy</option><option value="training">Training</option><option value="right_to_work">Right to work</option></select></label><div className="form-full"><FileDrop/></div><Submit>Upload required reading</Submit></form>}

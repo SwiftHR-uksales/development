@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {pdfTextRows} from '../lib/pdf-text-layout.mjs';
+test('PDF drawing order is reconstructed into rows and aligned columns',()=>{const item=(str,x,y,width=30)=>({str,transform:[1,0,0,10,x,y],width,height:10});assert.equal(pdfTextRows([item('200.00',200,50),item('VAT amount',10,70),item('Total',200,70),item('40.00',10,50)]),'VAT amount | Total\n40.00 | 200.00');});

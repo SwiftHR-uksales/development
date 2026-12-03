@@ -21,7 +21,7 @@ export async function analysePayslips(f:FormData) {
  const batch=await client.from('payroll_batches').insert({id,organisation_id:profile.organisation_id,title,period,source_path:path,page_count:result.pageCount});
  if(batch.error){await client.storage.from('payroll-imports').remove([path]);fail('Unable to save import');}
  const pages=await client.from('payroll_batch_pages').insert(result.pages.map(p=>({...p,batch_id:id,organisation_id:profile.organisation_id})));
- if(pages.error){await client.from('payroll_batch_pages').delete().eq('batch_id',id);await client.from('payroll_batches').delete().eq('id',id);await client.storage.from('payroll-imports').remove([path]);fail('Unable to save page assignments');}
+ if(pages.error){await client.from('payroll_batch_pages').delete().eq('batch_id',id);await client.rpc('manage_uploaded_file',{p_table:'payroll_batches',p_id:id,p_delete:true});await client.storage.from('payroll-imports').remove([path]);fail('Unable to save page assignments');}
  redirect('/portal/payslips/import/'+id);
 }
 export async function saveAssignments(f:FormData) {
