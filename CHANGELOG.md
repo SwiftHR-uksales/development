@@ -1,5 +1,10 @@
 # SwiftHR releases
 
+## 0.2.1 — Domain connection preparation
+
+- Routes swifthr.uk website visitors to app.swifthr.uk for portal login, activation and recovery; app root opens the portal. Preview/local origins retain their existing routes.
+- Adds domain-specific launch and DNS connection notes. Production DNS/backend and repository access remain configuration steps.
+
 ## 0.2.0 — 3 December 2026
 
 - Attendance comparison uses approved published rota hours, approved time away and their total. Historical attendance entries are retained.

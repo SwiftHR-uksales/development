@@ -6,7 +6,7 @@ Prepared 3 December 2026. This is a launch plan; no paid upgrades, domain purcha
 
 Keep Next.js on Vercel and PostgreSQL, Authentication and private document storage on Supabase in London. Use a private GitHub repository as the source of truth. The marketing website is now the public `/` route; the shared login stays at `/login`, and all portal routes retain their server-side authentication, organisation isolation and role checks.
 
-Use the same codebase initially. Point a chosen brand domain at production when ready. A future `app.<domain>` split is optional; it adds cookie/redirect and deployment configuration and is not needed for launch. No SwiftHR domain ownership or availability is assumed here.
+Use the same codebase initially. Point a chosen brand domain at production when ready. A future `app.<domain>` split is optional; it adds cookie/redirect and deployment configuration and is not needed for launch. The user supplied swifthr.uk and the private repository https://github.com/SwiftHR-uksales/platform. Custom domains are registered on Vercel, with external IONOS DNS and repository authorisation still pending; see DOMAIN_SETUP.md.
 
 Maintain distinct environments:
 
@@ -72,3 +72,7 @@ The current protected Preview is suitable for reviewing the marketing page. A cu
 ## Verified release record
 
 Version 0.2.0: protected Preview `dpl_JComiZEshSUTGk8pX4wgiVHJeH5o`, [marketing preview](https://retailflow-mitul428-5381.vercel.app/) and [portal login](https://retailflow-mitul428-5381.vercel.app/login). Runtime-source SHA-256: `54cf48b52a38291da530bc6c6117b47346af25f5b2842e92da1812fb67bbe49e`. Production build, TypeScript/source checks, 37 unit tests and all 10 affected hosted workflow stories are verified; see IMPLEMENTATION_STATUS for exact run scope and corrected test-only issues. No new migration. GitHub CI has been prepared but has not run because no remote repository is linked.
+
+## Branded-domain connection preparation
+
+The v0.2.1 patch is prepared on codex/domain-repository-setup. Local origin points to SwiftHR-uksales/platform. Remote upload is blocked by the current GitHub connection account; it cannot see the private repository. Vercel owns the project associations for swifthr.uk, www.swifthr.uk and app.swifthr.uk, but DNS is unchanged. Production backend variables have not been configured or copied from staging. See DOMAIN_SETUP.md for the exact remaining steps and DNS values; do not treat Vercel ownership verification as a live HTTPS deployment.
