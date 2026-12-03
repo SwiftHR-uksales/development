@@ -1,0 +1,10 @@
+begin;
+revoke all on public.organisations,public.profiles,public.employees,public.documents,public.holidays,public.shifts,public.compliance,public.audit_logs,public.employment_history from anon,authenticated;
+grant usage on schema public to authenticated,service_role;
+grant select on public.profiles,public.audit_logs,public.employment_history to authenticated;
+grant select,insert,update,delete on public.organisations,public.employees,public.documents,public.holidays,public.shifts,public.compliance to authenticated;
+grant select,insert,update,delete on public.organisations,public.profiles,public.employees,public.documents,public.holidays,public.shifts,public.compliance,public.audit_logs,public.employment_history to service_role;
+grant usage,select on sequence public.audit_logs_id_seq to service_role;
+revoke all on function public.current_role(),public.current_org(),public.own_employee(),public.admin_of(uuid) from public,anon;
+grant execute on function public.current_role(),public.current_org(),public.own_employee(),public.admin_of(uuid) to authenticated,service_role;
+commit;

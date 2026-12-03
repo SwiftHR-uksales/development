@@ -1,0 +1,2 @@
+import {defineConfig,devices} from '@playwright/test';
+export default defineConfig({testDir:'./tests',testMatch:'**/*.spec.ts',fullyParallel:false,expect:{timeout:15000},workers:1,retries:0,use:{baseURL:process.env.TEST_BASE_URL||'http://localhost:3000',trace:process.env.VERCEL_PREVIEW_STORAGE_STATE||process.env.TEST_ALLOW_MUTATIONS==='yes'?'off':'retain-on-failure',storageState:process.env.VERCEL_PREVIEW_STORAGE_STATE||undefined},projects:[{name:'chromium',use:{...devices['Desktop Chrome'],...(process.env.PLAYWRIGHT_CHANNEL?{channel:process.env.PLAYWRIGHT_CHANNEL}:{})}}]});

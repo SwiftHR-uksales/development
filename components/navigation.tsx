@@ -1,0 +1,12 @@
+'use client';
+import Link from 'next/link';
+import {useState} from 'react';
+import {usePathname} from 'next/navigation';
+import {LayoutDashboard,UserRound,Users,Files,Receipt,CalendarDays,CalendarClock,ShieldCheck,Settings,Building2,UserCog,Megaphone,HeartPulse,ChartColumn,Clock3,Wallet,FolderCheck} from 'lucide-react';
+const icons={Overview:LayoutDashboard,'My record':UserRound,Employees:Users,Documents:Files,Payslips:Receipt,Holidays:CalendarDays,'Weekly Rota':CalendarClock,Compliance:ShieldCheck,Absences:HeartPulse,Announcements:Megaphone,Settings,Organisations:Building2,Administrators:UserCog,Timesheets:Clock3,Analytics:ChartColumn,Finance:Wallet,Invoices:FolderCheck,'VAT returns':Receipt,'Document Register':FolderCheck,ChartColumn,Clock3,Wallet,FolderCheck};
+export function Navigation({items,collapsed=false}:{items:string[];collapsed?:boolean}) {
+ const pathname=usePathname();
+ const [open,setOpen]=useState(false);
+ const groups=[{label:'WORKSPACE',names:['Overview','Organisations','Administrators']},{label:'PEOPLE',names:['My record','Employees','Documents','Absences']},{label:'WORKFORCE',names:['Weekly Rota','Timesheets']},{label:'BUSINESS',names:['Analytics','Finance','Invoices','VAT returns']},{label:'ADMINISTRATION',names:['Compliance','Announcements','Settings']}];
+ return <><button className="mobile-menu-toggle" aria-expanded={open} aria-controls="workspace-navigation" onClick={()=>setOpen(!open)}>☰ <span>Workspace menu</span><span>{open?'Close':'Open'}</span></button><nav id="workspace-navigation" aria-label="Main navigation" className="portal-navigation" data-open={open}>{groups.map(group=>{const visible=group.names.filter(item=>items.includes(item));return visible.length?<div className="navigation-group" key={group.label}><p>{group.label}</p>{visible.map(item=>{const href='/portal/'+item.toLowerCase().replaceAll(' ','-');const active=(item==='Invoices'&&pathname.startsWith('/portal/document-register'))||(item==='My record'&&pathname.startsWith('/portal/employees/'))||pathname===href||pathname.startsWith(href+'/')||(item==='Documents'&&pathname.startsWith('/portal/payslips'))||(item==='Absences'&&pathname==='/portal/holidays');const Icon=icons[item as keyof typeof icons];return <Link href={href} onClick={()=>setOpen(false)} key={item} aria-current={active?'page':undefined} title={collapsed?item:undefined} aria-label={item}><Icon size={18} aria-hidden="true"/><span>{item}</span></Link>})}</div>:null})}</nav></>;
+}

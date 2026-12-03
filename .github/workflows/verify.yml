@@ -1,0 +1,45 @@
+name: Verify RetailFlow
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install dependencies (reuse lockfile when present)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - name: Retain resolved dependency lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lockfile
+          path: package-lock.json
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:unit
+      - run: npm run build -- --webpack
+      - name: Install browser on cloud runner
+        run: npx playwright install --with-deps chromium
+      - name: Start unconfigured app for public-route smoke tests
+        run: |
+          npm start > /tmp/retailflow-server.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://localhost:3000/login > /dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/retailflow-server.log
+          exit 1
+      - run: npx playwright test tests/portal.spec.ts
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-results
+          path: test-results/

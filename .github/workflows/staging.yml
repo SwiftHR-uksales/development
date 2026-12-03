@@ -1,0 +1,38 @@
+name: Test connected staging portal
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Deployed staging portal URL (not production)'
+        required: true
+        type: string
+      allow_mutations:
+        description: 'Create and remove fictional test accounts and organisations in staging'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  staging:
+    if: inputs.allow_mutations
+    environment: staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TEST_BASE_URL: ${{ inputs.base_url }}
+      TEST_SUPABASE_URL: ${{ secrets.TEST_SUPABASE_URL }}
+      TEST_SUPABASE_ANON_KEY: ${{ secrets.TEST_SUPABASE_ANON_KEY }}
+      TEST_SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.TEST_SUPABASE_SERVICE_ROLE_KEY }}
+      TEST_ALLOW_MUTATIONS: 'yes'
+      TEST_SUPER_ADMIN_EMAIL: ${{ secrets.TEST_SUPER_ADMIN_EMAIL }}
+      TEST_SUPER_ADMIN_PASSWORD: ${{ secrets.TEST_SUPER_ADMIN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+      - run: npx playwright install --with-deps chromium
+      - run: npm test

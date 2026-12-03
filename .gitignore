@@ -1,0 +1,19 @@
+node_modules/
+.next/
+.env*
+!.env.example
+test-results/
+playwright-report/
+*.tsbuildinfo
+artifacts/
+
+# Generated one-time owner credentials
+.super-admin-credentials
+
+.vercel/
+
+# Generated from pinned dependencies and checksum-verified OCR model
+public/pdf.worker.min.mjs
+public/ocr/
+tmp/
+output/

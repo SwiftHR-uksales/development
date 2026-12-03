@@ -1,0 +1,3 @@
+import {expect,type Page} from '@playwright/test';
+/** Wait for streamed page content and hydration; permit intentional unauthorised-route 404s. */
+export async function openPage(page:Page,url:string){const response=await page.goto(url);if(new URL(page.url()).pathname.startsWith('/portal/')){const shell=page.locator('.premium-shell');await expect(shell.or(page.getByRole('heading',{name:'This page could not be found.',exact:true})).first()).toBeVisible();if(await shell.count()){await expect(shell).toHaveAttribute('data-ready','true');await expect(page.locator('main h1:visible').first()).toBeVisible();await expect(page.getByRole('status',{name:'Loading content',exact:true})).toHaveCount(0);}}return response;}
