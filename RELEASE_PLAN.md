@@ -42,7 +42,7 @@ Rollback: restore the previous compatible application deployment. Database chang
 
 Prices checked on official pages on 3 December 2026, in USD before taxes and usage. Vercel Pro is $20/month on its pricing page; Supabase Pro starts at $25/month including one project, with additional projects from $10/month. A single paid Vercel setup with production and a second small Supabase staging project therefore starts around $55/month before additional usage, email, domains and monitoring. This is a planning floor, not a quote or cap. Confirm the live calculator and seat/compute requirements before buying.
 
-Sources: [Vercel pricing](https://vercel.com/pricing), [Supabase pricing](https://supabase.com/pricing). Use a commercial Vercel plan for a business launch and configure spend alerts. Review database and private-file backup/restore separately; database backups alone do not establish a file restore plan.
+Sources: [Vercel pricing](https://vercel.com/pricing), [Supabase pricing](https://supabase.com/pricing), [Vercel Hobby plan scope](https://vercel.com/docs/plans/hobby), [Supabase database backup scope](https://supabase.com/docs/guides/platform/backups). Use a commercial Vercel plan for a business launch and configure spend alerts. Review database and private-file backup/restore separately; database backups alone do not establish a file restore plan.
 
 SMTP remains a launch dependency. Configure verified sending-domain/provider credentials securely for app invitations and Supabase recovery. The authorised public sales contact is **swifthr.uksales@gmail.com**; displaying it does not configure SMTP or send test messages. Complete privacy notice, terms, support process and retention policy with the business before accepting real HR data.
 
