@@ -13,11 +13,11 @@ export async function beginMfa(){
  if(error)return {error:'Authenticator setup is unavailable. Please try again or contact support.'};
  return {factorId:data.id,qr:data.totp.qr_code,secret:data.totp.secret};
 }
-export async function verifyMfa(factorId:string,code:string){
+export async function verifyMfa(factorId:string,code:string,next='portal'){
  if(!/^[a-f0-9-]{36}$/i.test(factorId)||!/^\d{6}$/.test(code))return {error:'Enter the six-digit code from your authenticator.'};
  const client=await authenticated();
  const factors=await client.auth.mfa.listFactors();if(factors.error||!factors.data.all.some(f=>f.id===factorId&&f.factor_type==='totp'))return {error:'Authenticator not found. Restart setup.'};
  const result=await client.auth.mfa.challengeAndVerify({factorId,code});
  if(result.error)return {error:'That code was not accepted. Use the current code and try again.'};
- redirect('/portal/overview');
+ redirect(next==='reset-password'?'/reset-password':'/portal/overview');
 }
