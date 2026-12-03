@@ -1,3 +1,5 @@
+import {pdfTextRows} from './pdf-text-layout.mjs';
+import {parseInvoiceFields} from './invoice-extraction.mjs';
 // The document and OCR processing stay on the user's device; assets use SwiftHR's origin.
 export async function readScannedDocument(file:File,progress:(message:string)=>void){
  const {createWorker}=await import('tesseract.js');let worker:Awaited<ReturnType<typeof createWorker>>|undefined;
@@ -14,8 +16,8 @@ export async function readScannedDocument(file:File,progress:(message:string)=>v
   const pdfjs=await import('pdfjs-dist');pdfjs.GlobalWorkerOptions.workerSrc='/pdf.worker.min.mjs';
   const task=pdfjs.getDocument({data:new Uint8Array(await file.arrayBuffer())});
   try{const pdf=await task.promise;if(pdf.numPages>10)throw Error('Use up to 10 pages per scanned document.');const parts:string[]=[];
-   for(let i=1;i<=pdf.numPages;i++){progress('Reading page '+i+' of '+pdf.numPages);const page=await pdf.getPage(i),content=await page.getTextContent();let text='',lastY:number|undefined;for(const item of content.items)if('str' in item){const y=item.transform[5];if(lastY!==undefined&&Math.abs(y-lastY)>2)text+='\n';text+=item.str+(item.hasEOL?'\n':' ');lastY=y;}
-    if(text.trim().length<40){const base=page.getViewport({scale:1}),canvas=canvasFor(base.width,base.height),viewport=page.getViewport({scale:canvas.width/base.width}),context=canvas.getContext('2d');if(!context)throw Error('Document canvas unavailable');try{await page.render({canvas,canvasContext:context,viewport}).promise;text=await recognise(canvas);}finally{canvas.width=0;canvas.height=0;}}parts.push(text);page.cleanup();
+   for(let i=1;i<=pdf.numPages;i++){progress('Reading page '+i+' of '+pdf.numPages);const page=await pdf.getPage(i),content=await page.getTextContent();let text=pdfTextRows(content.items);const fields=parseInvoiceFields(text),missing=Object.values(fields).filter(v=>v===null).length;
+    if(text.trim().length<40||(/invoice|credit note/i.test(text)&&missing>=3)){const base=page.getViewport({scale:1}),canvas=canvasFor(base.width,base.height),viewport=page.getViewport({scale:canvas.width/base.width}),context=canvas.getContext('2d');if(!context)throw Error('Document canvas unavailable');try{await page.render({canvas,canvasContext:context,viewport}).promise;const scanned=await recognise(canvas);if(!text.trim()||Object.values(parseInvoiceFields(scanned)).filter(v=>v!==null).length>Object.values(fields).filter(v=>v!==null).length)text=scanned;}finally{canvas.width=0;canvas.height=0;}}parts.push(text);page.cleanup();
    }return parts.join('\n').slice(0,100000);
   }finally{await task.destroy();}
  }finally{await worker?.terminate();}

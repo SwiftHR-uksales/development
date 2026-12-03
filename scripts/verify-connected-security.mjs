@@ -1,0 +1,33 @@
+import {createClient} from '@supabase/supabase-js';
+import {randomUUID,randomBytes,createHmac} from 'node:crypto';
+import {readFile,writeFile,unlink} from 'node:fs/promises';
+import {PDFDocument,StandardFonts} from 'pdf-lib';
+import assert from 'node:assert/strict';
+const env=Object.fromEntries((await readFile('.env.local','utf8')).split(/\r?\n/).filter(l=>l&&!l.startsWith('#')).map(l=>{const i=l.indexOf('=');return [l.slice(0,i),l.slice(i+1).replace(/^['"]|['"]$/g,'')];}));
+if(!env.NEXT_PUBLIC_SUPABASE_URL?.includes('gffjhjaomxtujpgxyvrd.supabase.co'))throw Error('This script is restricted to the existing staging project.');
+const service=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.SUPABASE_SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}}),fixturePath='artifacts/security-release-fixture.json';
+function otp(secret){const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';let bits='';for(const c of secret.replace(/=+$/,'').toUpperCase())bits+=alphabet.indexOf(c).toString(2).padStart(5,'0');const bytes=Buffer.from(bits.match(/.{8}/g).map(v=>parseInt(v,2)));const counter=Buffer.alloc(8);counter.writeBigUInt64BE(BigInt(Math.floor(Date.now()/30000)));const digest=createHmac('sha1',bytes).update(counter).digest(),offset=digest.at(-1)&15;return ((digest.readUInt32BE(offset)&0x7fffffff)%1000000).toString().padStart(6,'0');}
+async function cleanup(f){const files=await service.from('documents').select('path').eq('organisation_id',f.org);if(files.data?.length)await service.storage.from('employee-files').remove(files.data.map(r=>r.path));for(const table of ['document_reads','documents','invoice_vat_reviews','supplier_contracts','employment_history','employees']){const r=await service.from(table).delete().eq('organisation_id',f.org);if(r.error)throw Error(table+': '+r.error.message);}await service.from('audit_logs').delete().eq('organisation_id',f.org);for(const u of f.accounts){await service.auth.admin.deleteUser(u.id);}await service.from('audit_logs').delete().eq('organisation_id',f.org);await service.from('organisations').delete().eq('id',f.org);await unlink(fixturePath).catch(()=>{});console.log('Removed only the disposable security-release fixture.');}
+if(process.argv.includes('--cleanup')){await cleanup(JSON.parse(await readFile(fixturePath,'utf8')));process.exit(0);}
+if(process.argv.includes('--otp')){const f=JSON.parse(await readFile(fixturePath,'utf8'));console.log(otp(f.accounts[Number(process.argv.at(-1))||0].secret));process.exit(0);}
+const f={org:randomUUID(),accounts:[],documentId:randomUUID(),invoiceId:randomUUID()};
+const check=r=>{if(r.error)throw Error(r.error.message);return r.data;};
+try{
+ check(await service.from('organisations').insert({id:f.org,name:'Fictional security release verification'}));
+ for(const role of ['org_admin','employee']){
+  const email='security-'+randomUUID()+'@example.invalid',password='Fictional12!'+randomBytes(8).toString('hex'),created=check(await service.auth.admin.createUser({email,password,email_confirm:true})),id=created.user.id;
+  f.accounts.push({id,email,password,role,secret:''});check(await service.from('profiles').insert({id,organisation_id:f.org,role,full_name:role==='org_admin'?'Fictional Security Admin':'Fictional Security Employee'}));
+  if(role==='employee')check(await service.from('employees').insert({organisation_id:f.org,user_id:id,full_name:'Fictional Security Employee',email,job_title:'Test colleague',department:'Fictional',start_date:'2026-01-01'}));
+  const client=createClient(env.NEXT_PUBLIC_SUPABASE_URL,env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}});check(await client.auth.signInWithPassword({email,password}));
+  assert.equal((await client.from('profiles').select('id')).data.length,0);
+  const factor=check(await client.auth.mfa.enroll({factorType:'totp',friendlyName:'Disposable fixture authenticator',issuer:'SwiftHR Test'}));f.accounts.at(-1).secret=factor.totp.secret;
+  check(await client.auth.mfa.challengeAndVerify({factorId:factor.id,code:otp(factor.totp.secret)}));assert.equal((await client.auth.mfa.getAuthenticatorAssuranceLevel()).data.currentLevel,'aal2');
+  assert.equal((await client.from('profiles').select('id').eq('id',id)).data.length,1);f.accounts.at(-1).client=client;
+ }
+ const pdf=await PDFDocument.create(),font=await pdf.embedFont(StandardFonts.Helvetica);for(let i=1;i<=3;i++){const page=pdf.addPage([500,600]);page.drawText('Fictional staff handbook - page '+i,{x:40,y:540,size:18,font});page.drawText('Disposable test content. No real employee information.',{x:40,y:490,size:12,font});}
+ const path=f.org+'/'+f.documentId;check(await service.storage.from('employee-files').upload(path,await pdf.save(),{contentType:'application/pdf'}));check(await service.from('documents').insert({id:f.documentId,organisation_id:f.org,title:'Fictional required handbook',kind:'company',path,required_read:true,page_count:3,content_type:'application/pdf',category:'policy'}));
+ const [admin,employee]=f.accounts.map(u=>u.client);assert.ok((await employee.rpc('record_document_page',{p_document:f.documentId,p_page:3})).error);for(const page of [1,2,3]){const r=check(await employee.rpc('record_document_page',{p_document:f.documentId,p_page:page}));assert.equal(Boolean(r.completed_at),page===3);}
+ assert.ok((await employee.from('document_reads').update({last_page:3}).eq('document_id',f.documentId)).error);assert.equal(check(await admin.rpc('document_reading_register')).filter(r=>r.document_id===f.documentId).length,2);
+ check(await service.from('supplier_contracts').insert({id:f.invoiceId,organisation_id:f.org,title:'Fictional test invoice',source_path:f.org+'/'+f.invoiceId,document_type:'invoice'}));check(await admin.rpc('manage_uploaded_file',{p_table:'supplier_contracts',p_id:f.invoiceId,p_delete:true}));assert.equal(check(await admin.from('supplier_contracts').select('id').eq('id',f.invoiceId)).length,0);check(await admin.rpc('manage_uploaded_file',{p_table:'supplier_contracts',p_id:f.invoiceId,p_delete:false}));assert.equal(check(await admin.from('supplier_contracts').select('id').eq('id',f.invoiceId)).length,1);
+ const serializable={...f,accounts:f.accounts.map(({client,...u})=>u)};await writeFile(fixturePath,JSON.stringify(serializable),{mode:0o600});console.log(JSON.stringify({verified:'Staging TOTP enrollment, AAL1 denial, AAL2 data access, sequential compliance receipts, team status and deletion/restore',fixture:f.org,documentId:f.documentId,accounts:f.accounts.map(({email,role})=>({email,role}))}));
+}catch(e){console.error(e.message);await cleanup(f).catch(()=>{});process.exitCode=1;}

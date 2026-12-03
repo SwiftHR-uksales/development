@@ -2,7 +2,7 @@
 
 HR made simple. Business made better.
 
-Version 0.2.0 adds the public marketing homepage, interactive charts, same-origin invoice OCR and refined mobile layouts. See [RELEASE_PLAN.md](RELEASE_PLAN.md) for version control, deployment, hosting budget and employee-band pricing proposals.
+Version 0.3.0 adds mandatory authenticator-app 2FA, recoverable upload deletion, tracked compliance reading, expanded invoice extraction and a public contact form with a visual platform tour and approved client-review excerpts. See [RELEASE_PLAN.md](RELEASE_PLAN.md) for version control, deployment, hosting budget and employee-band pricing proposals.
 
 Next.js, TypeScript, Tailwind and shadcn-style UI components backed by Supabase Authentication, PostgreSQL row-level security and private file storage.
 
@@ -121,3 +121,15 @@ The follow-up revision adds organisation-wide week-start defaults, a disabled pu
 This source requires `20261202190000_rota_defaults_leave_pay.sql`, now applied to the existing project after explicit approval and verified by 91 rollback-only SQL assertions. Do not deploy it against the preceding schema. See the latest IMPLEMENTATION_STATUS.md entry for verification/deployment state.
 
 Week-start defaults: select Week starts and use Set organisation default in Weekly Rota or Timesheets. Paid time away: open Weekly timesheets → Review time away pay beside the employee; approve each date’s hours and paid/unpaid decision, with an explicit sick-pay amount. Documents → Upload payslips now offers single employee and combined PDF modes in one place. Payroll finance reads complete amounts automatically; use the individual payslip’s Payroll details to correct missing/conflicting source fields.
+
+## Security and document release (0.3.0)
+
+Apply `20261203220000_security_documents_contact.sql` after deploying the matching application. All roles must enroll an authenticator and verify a six-digit code before opening the portal. AAL2 is enforced in server authorization, table/storage RLS and authenticated security-definer RPCs. Account recovery for a lost authenticator requires identity verification through the platform operator; password reset alone does not bypass 2FA.
+
+Policies, training and right-to-work uploads require reading by their assigned recipients. The in-app PDF/image viewer records pages in order and marks completion only after the last page end is displayed. Opening a download does not complete reading, and this status records access rather than comprehension. Managers can mark other existing documents as required reading.
+
+Delete moves invoices, agreements, takings reports, employee/company documents, payslips and combined import sources into recoverable Deleted files. Published payroll records and saved VAT snapshots remain historical records. Restoring a purchase requires a new recoverable-VAT review. Files remain in private storage for restoration.
+
+The Contact us form stores enquiries before attempting SMTP delivery to `swifthr.uksales@gmail.com`; Super Admin can review them in Website enquiries even if email delivery fails. It uses a honeypot and persistent per-IP rate limiting.
+
+Run `npm run test:database` for isolated PostgreSQL migration/RLS checks. `scripts/verify-connected-security.mjs` is hard restricted to staging and creates disposable `example.invalid` fixtures; use `--cleanup` after browser checks. Never run these mutation checks against production. Broader connected browser tests use authenticator setup helpers only for disposable staging fixtures.

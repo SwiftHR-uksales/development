@@ -25,6 +25,7 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test:unit
+      - run: npm run test:database
       - run: npm run build -- --webpack
       - name: Install browser on cloud runner
         run: npx playwright install --with-deps chromium

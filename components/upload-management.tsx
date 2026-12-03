@@ -1,0 +1,6 @@
+import {manageUpload} from '@/lib/upload-management';
+import {ConfirmAction} from './premium/dialog';
+import {Hidden,Submit} from './forms';
+import {formatDate} from '@/lib/date-format.mjs';
+export function DeleteUpload({table,id}:{table:string;id:string}){return <ConfirmAction title="Delete this upload?" trigger="Delete" description="This moves the upload to Deleted files. It can be restored by an authorised manager. Existing payroll records and saved financial snapshots are retained."><form action={manageUpload}><Hidden name="table" value={table}/><Hidden name="id" value={id}/><Hidden name="operation" value="delete"/><Submit>Delete upload</Submit></form></ConfirmAction>}
+export function DeletedUploads({table,rows}:{table:string;rows:{id:string;title:string;deleted_at:string}[]}){if(!rows.length)return null;return <details className="panel mt-6"><summary>Deleted files ({rows.length})</summary><ul className="deleted-files">{rows.map(r=><li key={r.id}><div><strong>{r.title}</strong><small className="muted">Deleted {formatDate(r.deleted_at)}</small></div><form action={manageUpload}><Hidden name="table" value={table}/><Hidden name="id" value={r.id}/><Hidden name="operation" value="restore"/><Submit>Restore</Submit></form></li>)}</ul></details>}

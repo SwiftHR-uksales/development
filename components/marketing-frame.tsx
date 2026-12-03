@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {Brand} from './brand';
+import {MarketingMenu} from './marketing-tour';
+export function MarketingHeader(){return <header className="marketing-header"><Link href="/" aria-label="SwiftHR home"><Brand/></Link><nav aria-label="Marketing navigation"><Link href="/#features">Features</Link><Link href="/#product">Explore platform</Link><Link href="/#pricing">Pricing</Link><Link href="/contact">Contact us</Link></nav><div className="marketing-header-actions"><Link href="/login" className="marketing-signin">Sign in</Link><Link className="marketing-cta" href="/contact?topic=demo">Book a demo</Link></div><MarketingMenu demoUrl="/contact?topic=demo"/></header>}
+export function MarketingFooter(){return <footer className="marketing-footer"><Link href="/" aria-label="SwiftHR home"><Brand/></Link><p>Modern workforce & rota management built for retail and hospitality.</p><Link href="/contact">Contact us</Link><a href="mailto:swifthr.uksales@gmail.com">swifthr.uksales@gmail.com</a><Link href="/login">Workspace sign in</Link><small>© {new Date().getUTCFullYear()} SwiftHR</small></footer>}
