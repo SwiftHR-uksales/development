@@ -1,8 +1,8 @@
 # SwiftHR implementation status
 
-Updated: 3 December 2026 (Europe/London). Release 0.2.0 is under verification; the previous verified release remains documented below.
+Updated: 3 December 2026 (Europe/London). Release 0.2.0 is verified on the protected Preview; earlier releases remain documented below.
 
-## Release 0.2.0 — implementation and checks in progress
+## Release 0.2.0 — verified
 
 - Attendance comparison now uses approved published rota hours plus approved time away. Historical actual attendance records remain stored.
 - All chart families now expose hover/touch/keyboard point selection and readouts; multi-point plots offer previous/next controls. Composition legends and holiday balances expose details.
@@ -13,7 +13,9 @@ Updated: 3 December 2026 (Europe/London). Release 0.2.0 is under verification; t
 - Local Git baseline e09b78e / v0.1.0 preserves the prior working platform. Release branch codex/interactive-scanning-release is separate. No remote repository has been configured or pushed.
 - Package version is 0.2.0. Dependency resolutions are unchanged. CI actions are pinned to official v4 commit hashes; workflows use npm ci. The release plan covers separate production data, staged production deployment, version tags, migrations and rollback.
 
-37 unit tests, TypeScript/source checks (117 TS/TSX files) and production Webpack build pass. All 10 affected browser workflow stories passed across local runs: the first run passed nine and exposed an incomplete disposable employee fixture; the corrected OCR/chart and marketing tests both passed on rerun. Image and image-only PDF OCR filled all six invoice fields with third-party OCR hosts blocked. Mobile widths 320/375/393/430 passed; screenshots visually checked. All 29 monitored table counts were preserved. Final release commit/tag and hosted Preview verification are in progress. This release requires no new database migration or role/access change. Existing SMTP, legal-page, production-domain, production-database, physical-device and commercial billing setup remain launch work; see RELEASE_PLAN.md.
+37 unit tests, TypeScript/source checks (117 TS/TSX files) and production Webpack build pass. All 10 affected browser workflow stories passed across local runs: the first run passed nine and exposed an incomplete disposable employee fixture; the corrected OCR/chart and marketing tests both passed on rerun. Image and image-only PDF OCR filled all six invoice fields with third-party OCR hosts blocked. Mobile widths 320/375/393/430 passed; screenshots visually checked. All 29 monitored table counts were preserved. All 10 affected hosted workflow stories are verified on the final artifact. The full hosted run passed nine; the marketing test tried clicking a heading covered by its open menu, so its outside-click target was corrected and the focused marketing check passed (3.1 seconds). No application change was needed for that test correction. This is scoped verification, not a new full-platform suite claim. The final runtime scan found no error/fatal logs. All 29 monitored table counts remained unchanged (2 organisations, 14 profiles, 11 employees). Local servers stopped and temporary browser access state removed.
+
+Verified Preview: `dpl_JComiZEshSUTGk8pX4wgiVHJeH5o`, https://retailflow-59xx1z9qp-mitul428-5381.vercel.app. Stable marketing URL: https://retailflow-mitul428-5381.vercel.app/ ; portal: /login. Source SHA-256 `54cf48b52a38291da530bc6c6117b47346af25f5b2842e92da1812fb67bbe49e` (134 deployment files, 664475 bytes). Runtime sources were committed as `7c0def6`; the final local `v0.2.0` tag also includes verification documentation and test/helper updates, with the same runtime-source hash. Preview protection remains enabled; no public production promotion. The source-only archive is regenerated with credentials and generated OCR assets excluded. This release requires no new database migration or role/access change. Existing SMTP, legal-page, production-domain, production-database, physical-device and commercial billing setup remain launch work; see RELEASE_PLAN.md.
 
 ## Previous verified release — absence hours
 

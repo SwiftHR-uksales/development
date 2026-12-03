@@ -20,7 +20,7 @@ Do not point unreviewed PR previews at production data. Keep the current preview
 
 ## Version control and releases
 
-The original repository had no commits or remote. The working pre-change snapshot is now preserved as baseline commit `e09b78e` on `main`, tagged `v0.1.0`. The 0.2.0 release is on `codex/interactive-scanning-release`; the final tested commit is identified by local tag `v0.2.0` after verification. A GitHub repository destination and Git/Vercel connection still need to be chosen and connected; local commits do not create an off-device backup.
+The original repository had no commits or remote. The working pre-change snapshot is now preserved as baseline commit `e09b78e` on `main`, tagged `v0.1.0`. Version 0.2.0 is on `codex/interactive-scanning-release`, with local tag `v0.2.0`. Verified runtime source commit: `7c0def66e2f5415334ae3da5529a445935821e5f`. The tag also includes documentation and test/helper verification updates; its deployment-input hash matches the tested artifact. A GitHub repository destination and Git/Vercel connection still need to be chosen and connected; local commits do not create an off-device backup.
 
 Use semantic versions: patch for fixes, minor for compatible features, major for breaking changes. Package version, CHANGELOG and release tag must agree. Never amend an already shipped SQL migration; add a new timestamped migration.
 
@@ -68,3 +68,7 @@ As a market reference, Deputy's UK page currently lists per-user plans at £3.25
 Implemented in this release: `/`, features, role explanation, interactive fictional product tour, guide-price employee bands, FAQ, sign-in links and mailto demo enquiries to the authorised public address. No customer testimonials, certifications or customer counts are invented. The site describes VAT estimates and payroll organisation accurately; it does not claim statutory payroll or HMRC filing.
 
 The current protected Preview is suitable for reviewing the marketing page. A custom-domain public launch, analytics/consent setup, production legal pages and live subscription checkout remain launch work.
+
+## Verified release record
+
+Version 0.2.0: protected Preview `dpl_JComiZEshSUTGk8pX4wgiVHJeH5o`, [marketing preview](https://retailflow-mitul428-5381.vercel.app/) and [portal login](https://retailflow-mitul428-5381.vercel.app/login). Runtime-source SHA-256: `54cf48b52a38291da530bc6c6117b47346af25f5b2842e92da1812fb67bbe49e`. Production build, TypeScript/source checks, 37 unit tests and all 10 affected hosted workflow stories are verified; see IMPLEMENTATION_STATUS for exact run scope and corrected test-only issues. No new migration. GitHub CI has been prepared but has not run because no remote repository is linked.

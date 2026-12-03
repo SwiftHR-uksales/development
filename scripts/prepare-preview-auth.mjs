@@ -18,7 +18,7 @@ const input=await new Promise((resolve,reject)=>{
  });
 });
 const url=new URL(input.url);
-if(url.protocol!=='https:'||url.hostname!=='retailflow-axtwwl3mu-mitul428-5381.vercel.app'||!url.searchParams.has('_vercel_share'))throw new Error('Unexpected preview destination');
+if(url.protocol!=='https:'||url.hostname!=='retailflow-59xx1z9qp-mitul428-5381.vercel.app'||!url.searchParams.has('_vercel_share'))throw new Error('Unexpected preview destination');
 const browser=await chromium.launch({channel:'chrome',headless:true});
 try{
  const context=await browser.newContext();const page=await context.newPage();await page.goto(url.href);await page.goto(url.origin+'/login');await page.waitForURL(url.origin+'/login',{timeout:60000});await page.getByRole('heading',{name:'Welcome back',exact:true}).waitFor();
