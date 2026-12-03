@@ -7,15 +7,18 @@ Checked 3 December 2026 (Europe/London).
 - Website: https://swifthr.uk
 - Optional www alias: https://www.swifthr.uk → https://swifthr.uk (308)
 - Portal: https://app.swifthr.uk
-- Private source repository: https://github.com/SwiftHR-uksales/platform
+- Current private source repository: https://github.com/SwiftHR-uksales/development
+- Earlier private import / draft PR: https://github.com/SwiftHR-uksales/platform/pull/1
 
-The local Git `origin` remote is set to this exact repository. The reconnected GitHub identity is `SwiftHR-UK`, with admin and push access to the private `SwiftHR-uksales/platform` organisation repository. Its existing initial README commit is retained. The five preserved local revisions have been imported through the authenticated connector with matching Git tree hashes; see GITHUB_IMPORT.md for commit provenance. Command-line Git still has no HTTPS credential. Vercel Git integration is pending. No passwords, tokens, environment files, fictional login credentials or browser sessions are included in the source import.
+The user explicitly authorised uploading source to the now-private `SwiftHR-uksales/development` repository. GitHub confirms private visibility and SwiftHR-UK admin/push access. The verified source is on `development/main` at `14ccbd81e8bbd5e13da41b20d5b0c3f524532771`; its Git tree `52c3fea228373e718ebaf6ab2036ff67ad20d7b9` matches the previously verified source. Five saved revisions and the verification documentation were imported. The local origin now targets development; the earlier platform remote and original local history are retained. See GITHUB_IMPORT.md for provenance. Command-line Git still has no HTTPS credential; the authenticated connector performed the upload. Credentials, environment files, user documents, fictional login credentials and browser state are excluded.
 
 ## Vercel preparation completed
 
 Existing project: `retailflow` / `prj_9jf70NA2mhuZcSKAwk2neTLRruWv`, team `team_ksWqkB7ZhdY3hPmTY7Q9TM38`.
 
 All three requested domains have been added. Vercel reports ownership verified. Following the user's IONOS changes, fresh Vercel checks report valid A-record configuration for swifthr.uk and www.swifthr.uk. app.swifthr.uk still has no configured A/CNAME and reports misconfigured. Ownership verification and valid DNS do not establish that the production backend or HTTPS application flow is ready. The agent has not changed external nameservers, DNS records, email records, production environment variables or the production deployment.
+
+Vercel's existing retailflow project is connected to SwiftHR-uksales/development. Its GitHub deployment status failed with `github-private-org-to-hobby`: private organisation repositories remain blocked on the current Hobby plan. The user declined Pro; no upgrade or visibility change was performed by the agent. GitHub source upload and GitHub Actions are separate from this hosting restriction.
 
 The project's backend variables currently target Preview only. Production needs its own configured Supabase project and authentication URLs before the portal launch. Existing Preview data remains separate. Do not point the domain at the old/unconfigured production deployment.
 
@@ -43,7 +46,7 @@ The 0.2.1 patch sends website login, portal, activation and recovery requests to
 
 ## Finish in this order
 
-1. Complete repository CI verification, then connect Vercel Git integration to the existing intended project. Preserve the imported history and initial README ancestor; do not force-overwrite remote work.
+1. Complete repository CI verification and resolve the hosting choice. Vercel Git is connected but currently blocks the private organisation repository on Hobby. Preserve source history; do not change repository visibility, purchase a plan or force-overwrite remote work without the user’s instruction.
 2. Prepare the separate production backend and server environment. Set production `RETAILFLOW_APP_URL` to `https://app.swifthr.uk`. Configure Supabase Site URL and exact confirmation/reset redirect URLs for that portal hostname; keep staging settings on the existing Preview origin. Configure verified email delivery through the secure provider setup.
 3. Build and test a staged production deployment using production variables. Review the exact commit and configuration, then assign the production domains.
 4. Complete the remaining app DNS record at IONOS when the production portal is ready. The apex/www A records are already valid; keep email and nameservers intact.

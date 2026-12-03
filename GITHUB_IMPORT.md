@@ -1,5 +1,22 @@
 # SwiftHR GitHub import provenance
 
+## Current development repository
+
+The user made https://github.com/SwiftHR-uksales/development private and explicitly authorised its source upload. The source was imported at `14ccbd81e8bbd5e13da41b20d5b0c3f524532771`; its tree `52c3fea228373e718ebaf6ab2036ff67ad20d7b9` is identical to the verified earlier import and local source. Documentation after this commit records the new destination and hosting result.
+
+| Original local revision | Development import |
+| --- | --- |
+| e09b78ec447d258abe37215e6bb99c551fbecd55 | 063d81864f6bde0d64ef4f1eb8acd25f50296ab8 |
+| 167325fcc50449fe62ac5f59eb69b0dc8f12d195 | 05ed08ede145199387d5add512913493ba6df056 |
+| 7c0def66e2f5415334ae3da5529a445935821e5f | 72dc8a7a6847d1031152075f2da88d02dfb394c9 |
+| d0c9a18f30592d99ac6838e4904ae32007ab8d9b | 00f4f671206192dfd63746f093b6242be8308dd4 |
+| 62c65872e0259e09b71eb10c38318e201d5f411a | 9774ac5a6989fcf931fa8a0cb8b33ba3063f6290 |
+| 5b0dd5b (verification documentation) | 14ccbd81e8bbd5e13da41b20d5b0c3f524532771 |
+
+Vercel is connected but reports a failed deployment status for a private organisation repository on Hobby. GitHub source availability is verified independently of hosting. No user data or credentials are copied into source history.
+
+## Earlier platform repository import
+
 Imported 3 December 2026 into the private `SwiftHR-uksales/platform` repository using the authorised `SwiftHR-UK` connection.
 
 The remote initial README commit `21697fe4f8aa616d957d005fa40cc4603e1ef48d` is retained as the ancestor. Each imported revision has the exact Git tree hash of its preserved local revision. Commit identifiers differ because the import retains the remote ancestor and uses GitHub's author/time metadata. Original local branches and tags remain intact; no history was force-overwritten.

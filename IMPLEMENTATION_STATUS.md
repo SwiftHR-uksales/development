@@ -4,7 +4,9 @@ Updated: 3 December 2026 (Europe/London). Custom-domain/repository connection is
 
 ## Domain and repository setup — v0.2.1 preparation
 
-Requested private repository: https://github.com/SwiftHR-uksales/platform. Reconnected GitHub identity SwiftHR-UK has admin/push access. The repository's initial README commit is retained as the ancestor of five imported source revisions, each checked against its original local Git tree hash. See GITHUB_IMPORT.md. Command-line Git has no HTTPS credential; authenticated connector writes were used. Vercel Git integration remains pending.
+Current source repository: https://github.com/SwiftHR-uksales/development. The user explicitly authorised source upload after making it private. SwiftHR-UK has admin/push access. Verified source and five saved revisions are on main at 14ccbd81e8bbd5e13da41b20d5b0c3f524532771, with exact source tree hash 52c3fea228373e718ebaf6ab2036ff67ad20d7b9. Original local branches/tags remain intact; see GITHUB_IMPORT.md. The local origin targets development and the earlier platform remote is retained. Authenticated connector writes were used because command-line Git has no HTTPS credential.
+
+Vercel retailflow is connected to development, but its Git status rejects the private organisation repo on Hobby (`github-private-org-to-hobby`). The user declined Pro. No paid upgrade, source visibility change, environment copy or production release was performed. GitHub Actions verification is running separately; earlier identical source passed 40 units, the production build and three smoke tests in platform run 47122695507.
 
 The three requested domains are associated with the existing Vercel project. Fresh Vercel checks accept the apex and www A records applied by the user at IONOS. app.swifthr.uk has no A/CNAME yet and remains misconfigured. The agent did not edit external DNS, nameservers, MX/SPF or production variables. Production backend and HTTPS/application validation remain outstanding; see DOMAIN_SETUP.md.
 
@@ -12,7 +14,7 @@ Prepared an exact-host routing patch: website authentication/portal paths go to 
 
 Verification: 40 unit tests, TypeScript/source checks (118 TS/TSX files), production Webpack build and four focused browser checks pass locally. Checks cover real HTTP host routing, recovery-query preservation, login/mobile, anonymous protection and marketing behavior. All 29 monitored table counts preserved. The current hosted v0.2.0 remains available; the prepared routing patch has not been deployed.
 
-Outstanding: remote CI verification and Vercel Git linking, a production Supabase environment (current Vercel backend variables target Preview only), secure production auth/email configuration, reviewed DNS cutover at IONOS, and public-domain/HTTPS validation. These are genuine external access/configuration dependencies; see DOMAIN_SETUP.md and RELEASE_PLAN.md.
+Outstanding: new-repository CI verification and the hosting restriction, a production Supabase environment (current Vercel backend variables target Preview only), secure production auth/email configuration, reviewed DNS cutover at IONOS, and public-domain/HTTPS validation. These are genuine external access/configuration dependencies; see DOMAIN_SETUP.md and RELEASE_PLAN.md.
 
 ## Previously verified hosted application — v0.2.0
 
