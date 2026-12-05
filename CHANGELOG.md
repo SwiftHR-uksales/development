@@ -1,3 +1,11 @@
+# 0.4.0 — staging candidate
+
+- Explicit overtime hours (included within shift times or additional) and separate hourly rates captured when publishing rotas; payroll totals and exports include overtime without double-counting payslip gross.
+- Per-user in-app notifications for document/payslip assignments, compliance tasks, absence decisions, published rota changes and announcements, with read tracking.
+- Website contact acknowledgement emails, tracked independently of the internal sales notification.
+- Removed chart Previous/Next controls while retaining hover, touch and keyboard selection.
+- Local source-based invoice checks and historical monthly payroll/hours trend estimates. No external model or data sharing.
+
 # SwiftHR releases
 
 ## 0.2.1 — Domain connection preparation
