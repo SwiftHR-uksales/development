@@ -1,3 +1,11 @@
+# 0.4.2 — automatic weekly overtime
+
+- Calculate overtime against captured weekly contract hours, including approved paid holiday, sickness and other paid absence hours in the threshold. Only worked hours receive overtime pay; reviewed leave payments stay separate.
+- Remove overtime hours and recording modes from shift creation and editing. Shift start/end times and unpaid breaks describe all worked hours.
+- Recalculate on publishing, payroll approval/revocation and leave-pay review/withdrawal; preserve total worked hours and captured rates. Flag missing contracts/rates for review.
+- Finance estimates and exports use the same weekly calculation, including complete weeks at date-filter boundaries. Payslip gross is never increased again.
+- Preserve legacy additional-hours shifts for review before republishing; copy only timed hours into new weeks.
+
 # 0.4.1 — inclusive payroll hours and readable layouts
 
 - Approved hours now include overtime exactly once, with overtime hours and captured rates in brackets. Removed the separate overtime column from payroll, attendance and exports.
