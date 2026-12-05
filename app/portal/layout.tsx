@@ -6,6 +6,8 @@ export default async function Portal({children}:{children:React.ReactNode}) {
  const items=(profile.role==='super_admin'?['Overview','Organisations','Administrators','Enquiries','Announcements','Settings']:sections).filter(x=>!(x==='My record'&&!['employee','store_manager'].includes(profile.role))&&!(['employee','store_manager'].includes(profile.role)&&x==='Employees')&&!(profile.role==='employee'&&['Timesheets','Analytics','Finance','Invoices','VAT returns'].includes(x))&&!(profile.role==='store_manager'&&['Finance','Timesheets','VAT returns'].includes(x)));
  let notificationError=false;
  const notifications:{label:string;count:number;href:string}[]=[];
- if(profile.role!=='super_admin'){const [holidays,absences]=await Promise.all([client.from('holidays').select('id',{count:'exact',head:true}).eq('status','pending'),client.from('absences').select('id',{count:'exact',head:true}).eq('status','pending')]);notificationError=!!(holidays.error||absences.error);if(!holidays.error)notifications.push({label:profile.role==='employee'?'Your pending holidays':'Holiday requests',count:holidays.count||0,href:'/portal/absences'});if(!absences.error)notifications.push({label:profile.role==='employee'?'Your pending absences':'Absence requests',count:absences.count||0,href:'/portal/absences#history'});}
+ const inbox=await client.from('notifications').select('label,href',{count:'exact'}).is('read_at',null).order('created_at',{ascending:false}).limit(5);
+ notificationError=!!inbox.error;
+ if(!inbox.error){notifications.push(...(inbox.data||[]).map(n=>({...n,count:1})));if((inbox.count||0)>5)notifications.push({label:'More unread notifications',count:(inbox.count||0)-5,href:'/portal/notifications'});}
  return <WorkspaceShell name={profile.full_name} organisation={profile.organisations?.name||'Platform administration'} role={profile.role} items={items} notifications={notifications} notificationError={notificationError}>{children}</WorkspaceShell>;
 }
