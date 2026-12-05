@@ -28,15 +28,32 @@ try{
  for(let i=0;i<3;i++)await db.query('select public.submit_contact_enquiry($1,$2,$3,$4,$5,$6)',['Fictional Tester','test@example.invalid','Fictional Shop','demo','This is a fictional contact form test.','a'.repeat(64)]);
  await denied('select public.submit_contact_enquiry($1,$2,$3,$4,$5,$6)',['Fictional Tester','test@example.invalid','Fictional Shop','demo','This is a fictional contact form test.','a'.repeat(64)]);console.log('Persistent contact-form rate limiting validated.');
  await db.exec('reset role;');
- await db.query(`insert into public.employees(id,user_id,organisation_id,full_name,email,job_title,start_date,hourly_pay,overtime_hourly_pay) values($1,$2,$3,'Fictional Employee','employee@example.invalid','Tester','2026-01-01',12,18)`,['50000000-0000-4000-8000-000000000001',employee,org]);
+ await db.query(`insert into public.employees(id,user_id,organisation_id,full_name,email,job_title,start_date,hourly_pay,overtime_hourly_pay,contracted_weekly_hours) values($1,$2,$3,'Fictional Employee','employee@example.invalid','Tester','2026-01-01',12,18,12)`,['50000000-0000-4000-8000-000000000001',employee,org]);
  await actor(admin);await db.query(`insert into public.shifts(organisation_id,employee_id,shift_date,starts,ends,break_minutes,overtime_hours) values($1,$2,'2026-12-07','09:00','17:30',30,2)`,[org,'50000000-0000-4000-8000-000000000001']);
- await db.query("select public.publish_rota_week('2026-12-07',false)");let scheduled=(await db.query("select * from public.payroll_schedule_days where work_date='2026-12-07'")).rows[0];assert.equal(Number(scheduled.approved_hours),6);assert.equal(Number(scheduled.overtime_hours),2);assert.equal(Number(scheduled.overtime_hourly_pay),18);
- await db.query(`insert into public.shifts(organisation_id,employee_id,shift_date,starts,ends,break_minutes,overtime_hours,overtime_included) values($1,$2,'2026-12-08','09:00','17:30',30,2,false),($1,$2,'2026-12-09','18:00','20:00',0,2,true)`,[org,'50000000-0000-4000-8000-000000000001']);
- await db.query("select public.publish_rota_week('2026-12-07',false)");const overtimeDays=(await db.query("select * from public.payroll_schedule_days where work_date in('2026-12-08','2026-12-09') order by work_date")).rows;assert.equal(Number(overtimeDays[0].approved_hours),8);assert.equal(Number(overtimeDays[0].overtime_hours),2);assert.equal(Number(overtimeDays[1].approved_hours),0);assert.equal(Number(overtimeDays[1].overtime_hours),2);
+ await db.query("select public.publish_rota_week('2026-12-07',false)");let scheduled=(await db.query("select * from public.payroll_schedule_days where work_date='2026-12-07'")).rows[0];assert.equal(Number(scheduled.approved_hours),8);assert.equal(Number(scheduled.overtime_hours),0);assert.equal(Number(scheduled.overtime_hourly_pay),18);
+ await db.query(`insert into public.shifts(organisation_id,employee_id,shift_date,starts,ends,break_minutes,overtime_hours,overtime_included) values($1,$2,'2026-12-08','09:00','17:30',30,0,true),($1,$2,'2026-12-09','18:00','20:00',0,2,true)`,[org,'50000000-0000-4000-8000-000000000001']);
+ await db.query("select public.publish_rota_week('2026-12-07',false)");const overtimeDays=(await db.query("select * from public.payroll_schedule_days where work_date in('2026-12-08','2026-12-09') order by work_date")).rows;assert.equal(Number(overtimeDays[0].approved_hours),4);assert.equal(Number(overtimeDays[0].overtime_hours),4);assert.equal(Number(overtimeDays[1].approved_hours),0);assert.equal(Number(overtimeDays[1].overtime_hours),2);
  assert.equal((await db.query("select public.publish_rota_week('2026-12-07',false) as n")).rows[0].n,0);
- await db.query("select public.copy_previous_rota_week('2026-12-14')");assert.equal(Number((await db.query("select overtime_hours from public.shifts where shift_date='2026-12-14'")).rows[0].overtime_hours),2);
+ await db.query("select public.copy_previous_rota_week('2026-12-14')");assert.equal(Number((await db.query("select overtime_hours from public.shifts where shift_date='2026-12-14'")).rows[0].overtime_hours),0);
+ // An approved sickness payment counts towards the threshold but its fixed amount is never repriced.
+ await db.exec('reset role;');
+ const leave='60000000-0000-4000-8000-000000000001',emp='50000000-0000-4000-8000-000000000001';
+ await db.query("insert into public.absences(id,organisation_id,employee_id,start_date,end_date,category,status) values($1,$2,$3,'2026-12-10','2026-12-10','sick','approved')",[leave,org,emp]);
+ await actor(admin);
+ const leaveEntry={employee_id:emp,work_date:'2026-12-10',source_kind:'sick',source_id:leave,hours:4,pay_mode:'fixed',amount:25};
+ await db.query('select public.review_time_away_pay($1)',[JSON.stringify([leaveEntry])]);
+ const overtimeTotal=async()=>Number((await db.query("select sum(overtime_hours) as hours from public.payroll_schedule_days where publication_week='2026-12-07'")).rows[0].hours);
+ assert.equal(await overtimeTotal(),10);assert.equal(Number((await db.query('select amount from public.payroll_time_away_days')).rows[0].amount),25);
+ await db.query('select public.review_time_away_pay($1)',[JSON.stringify([{...leaveEntry,pay_mode:'unpaid'}])]);assert.equal(await overtimeTotal(),6);
+ await db.query('select public.review_time_away_pay($1)',[JSON.stringify([leaveEntry])]);assert.equal(await overtimeTotal(),10);
+ await db.query("select public.review_payroll_schedule('2026-12-07',null,false)");assert.equal(await overtimeTotal(),0);
+ await db.query("select public.review_payroll_schedule('2026-12-07',null,true)");assert.equal(await overtimeTotal(),10);
+ await db.query("update public.absences set status='rejected' where id=$1",[leave]);assert.equal(await overtimeTotal(),6);
+ await actor(employee);await denied("select public.review_payroll_schedule('2026-12-07',null,true)");
+ await actor(admin,'aal1');await denied("select public.review_payroll_schedule('2026-12-07',null,true)");
+ console.log('Paid leave review, fixed sickness pay, unpaid exclusion, revocation, reapproval and withdrawal recalculate overtime.');
  await actor(employee);const inbox=(await db.query('select * from public.notifications')).rows;assert(inbox.some(n=>n.label.includes('rota')));assert(inbox.every(n=>n.user_id===employee));await db.query('select public.read_notifications(null)');assert.equal((await db.query('select * from public.notifications where read_at is null')).rows.length,0);await denied("insert into public.notifications(user_id,label,href,event_key) values($1,'Forged','/portal/overview','fake')",[other]);
  await actor(other);assert((await db.query('select * from public.notifications')).rows.every(n=>n.user_id===other));await actor(employee,'aal1');assert.equal((await db.query('select * from public.notifications')).rows.length,0);await denied('select public.read_notifications(null)');
- console.log('Explicit overtime snapshots, unchanged publication, copy preservation and per-user notification isolation verified.');
+ console.log('Automatic contract overtime snapshots, unchanged publication, copy reset and per-user notification isolation verified.');
  console.log('Security migration verification passed.');
 }catch(e){console.error(e.message);process.exitCode=1;}finally{await db.close();}
