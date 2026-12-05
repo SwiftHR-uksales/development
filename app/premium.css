@@ -128,3 +128,15 @@
 }
 @media(max-width:360px){.premium-shell .brand .swifthr-brand{font-size:21px}.premium-shell .mobile-menu-toggle{font-size:12px;padding:6px 8px}.premium-shell .organisation-heading strong{font-size:15px}.premium-shell .portal-main{padding:18px 12px}}
 .mfa-panel{max-width:520px}.mfa-content>svg{color:#059669;margin-bottom:18px}.mfa-enrollment img{display:block;margin:20px auto;width:220px;max-width:100%;height:auto}.mfa-secret{display:block;overflow-wrap:anywhere;padding:12px;background:#f1f5f9;margin:12px 0;font-size:16px}.mfa-content input[name=code]{font-size:24px;letter-spacing:.3em}.tracked-reader{max-width:1100px;margin:auto}.reader-page{background:#e2e8f0;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden}.reader-page canvas,.reader-page img{display:block;max-width:100%;height:auto;margin:auto;background:white}.reader-page-end{height:8px;background:#10b981}.reader-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}.reader-controls>span{font-size:13px;color:#64748b}.deleted-files{display:grid;gap:14px;padding-top:18px}.deleted-files li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid #e2e8f0;padding-bottom:14px}.deleted-files small{display:block;margin-top:4px}
+
+/* Payroll columns retain readable widths; narrower screens scroll the table. */
+.payroll-summary-table{table-layout:auto;min-width:1080px}
+.payroll-summary-table th,.payroll-summary-table td{width:auto!important;overflow-wrap:normal;word-break:normal;vertical-align:top}
+.payroll-summary-table th{white-space:nowrap}
+.payroll-summary-table td:nth-child(2){min-width:220px}
+.payroll-summary-table td:last-child{min-width:190px}
+.payroll-summary-table .payroll-approval{min-width:166px;gap:12px}
+.payroll-summary-table .payroll-approval button,.payroll-summary-table .payroll-approval .status-badge{white-space:nowrap;word-break:normal}
+.payroll-days{margin-top:8px;font-size:12px}.payroll-days summary{white-space:nowrap}.payroll-days p{margin:6px 0}.overtime-detail{max-width:260px;white-space:normal}
+.donut-ring strong{overflow-wrap:normal;word-break:normal;white-space:nowrap;font-variant-numeric:tabular-nums}
+.donut-ring.donut-currency strong{font-size:15px;letter-spacing:-.04em;max-width:100%;padding:0 3px}
