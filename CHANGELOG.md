@@ -1,3 +1,9 @@
+# 0.4.1 — inclusive payroll hours and readable layouts
+
+- Approved hours now include overtime exactly once, with overtime hours and captured rates in brackets. Removed the separate overtime column from payroll, attendance and exports.
+- Added dated shift breakdowns to distinguish a single shift from the weekly total; preserved publication snapshots and reviewed leave-pay rules.
+- Fixed compressed approval columns and wrapped currency values in employer-cost donuts.
+
 # 0.4.0 — staging candidate
 
 - Explicit overtime hours (included within shift times or additional) and separate hourly rates captured when publishing rotas; payroll totals and exports include overtime without double-counting payslip gross.
